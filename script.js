@@ -15,7 +15,13 @@ function getHumanChoice(){
     return choice;
 }
 
-let humanScore=0;
+
+
+
+
+function playGame(){
+
+    let humanScore=0;
 let computerScore=0;
 
 function playRound(humanChoice,computerChoice){
@@ -24,7 +30,7 @@ function playRound(humanChoice,computerChoice){
         if(computerChoice=="rock"){
             console.log("Tie!");
         }else if(computerChoice=="paper"){
-            console.log("You lose! rock beats paper");
+            console.log("You lose! paper beats rock");
             computerScore++;
         }else{
             console.log("You win! rock beats scissors");
@@ -55,9 +61,27 @@ function playRound(humanChoice,computerChoice){
 
 }
 
-const humanSelection = getHumanChoice();
+
+
+    for(let i =0;i<5;i++){
+        const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
 playRound(humanSelection, computerSelection);
+    }
 
+    console.log("Results : ");
+    console.log("Human : " + humanScore );
+    console.log("Computer :  "+computerScore);
+
+    if(computerScore>humanScore){
+        console.log("You lose!");
+    }else if(computerScore==humanScore){
+        console.log("Game tied");
+    }else{
+        console.log("You won!");
+    }
+}
+
+playGame();
 
